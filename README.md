@@ -18,8 +18,8 @@ handling, and theming — is Omarchy's, untouched.
 
 ## Requirements
 
-- Omarchy 4.5 or newer (Quattro shell / Quickshell plugin system). The upstream
-  files bundled here are synced with Omarchy 4.5; an older Omarchy will not load them.
+- Omarchy 4.6.0 or newer (Quattro shell / Quickshell plugin system). The upstream
+  files bundled here are synced with Omarchy 4.6.0; an older Omarchy will not load them.
 - No external dependencies. `systemctl poweroff` and `systemctl reboot` are called
   directly for the power buttons.
 

@@ -11,5 +11,8 @@
   "keepLoaded": true,
   "entryPoints": {
     "service": "Service.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.lock"
   }
 }
