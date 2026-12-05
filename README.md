@@ -53,10 +53,26 @@ that `omarchy plugin` manages itself.
 omarchy plugin update rockeyxx.lock-plus
 ```
 
-This plugin bundles copies of Omarchy's lock files (`Service.qml`,
-`FingerprintModel.js`, `poster.sh`), and `LockView.qml` has to match them. After a
-major Omarchy update, update this plugin too. If the lock stops loading, check
-`journalctl --user -b | grep lock-plus` and open an issue.
+This plugin bundles Omarchy's lock files unmodified: `Service.qml`,
+`FingerprintModel.js`, `poster.sh`, and the stock `LockView.qml` saved as
+`StockLockView.qml`. Lock Plus's own `LockView.qml` only extends `StockLockView`
+with the clock, date and buttons, so it inherits every property the stock service
+passes to the view. After a major Omarchy update, update this plugin too. If the
+lock stops loading, check `journalctl --user -b | grep lock-plus` and open an issue.
+
+Syncing a checkout with the installed Omarchy is a plain copy that never touches
+Lock Plus's own `LockView.qml` (maintainers):
+
+```bash
+src=${OMARCHY_PATH:-/usr/share/omarchy}/shell/plugins/lock
+for f in "$src"/*; do
+  case ${f##*/} in
+    manifest.json) ;;
+    LockView.qml) cp "$f" StockLockView.qml ;;
+    *) cp "$f" . ;;
+  esac
+done
+```
 
 ## Security note
 
