@@ -53,15 +53,17 @@ that `omarchy plugin` manages itself.
 omarchy plugin update rockeyxx.lock-plus
 ```
 
-This plugin bundles Omarchy's lock files unmodified: `Service.qml`,
-`FingerprintModel.js`, `poster.sh`, and the stock `LockView.qml` saved as
-`StockLockView.qml`. Lock Plus's own `LockView.qml` only extends `StockLockView`
-with the clock, date and buttons, so it inherits every property the stock service
-passes to the view. After a major Omarchy update, update this plugin too. If the
+This plugin bundles Omarchy's lock files: `FingerprintModel.js`, `poster.sh`, the
+stock `LockView.qml` saved as `StockLockView.qml` (all unmodified), and
+`Service.qml` with one change: it does not look up `omarchy.background`, because
+Omarchy only lets a third-party plugin reach its own service. The lock then decodes
+its own wallpaper copy instead of sharing the desktop's. Lock Plus's own
+`LockView.qml` only extends `StockLockView` with the clock, date and buttons, so it
+inherits every property the stock service passes to the view. After a major Omarchy update, update this plugin too. If the
 lock stops loading, check `journalctl --user -b | grep lock-plus` and open an issue.
 
-Syncing a checkout with the installed Omarchy is a plain copy that never touches
-Lock Plus's own `LockView.qml` (maintainers):
+Syncing a checkout with the installed Omarchy is a copy that never touches Lock
+Plus's own `LockView.qml`, then re-applies the `Service.qml` change (maintainers):
 
 ```bash
 src=${OMARCHY_PATH:-/usr/share/omarchy}/shell/plugins/lock
@@ -72,6 +74,7 @@ for f in "$src"/*; do
     *) cp "$f" . ;;
   esac
 done
+perl -0pi -e 's|  readonly property var backgroundService: \{\n.*?\n  \}|  // Lock Plus: a third-party plugin may only look up its own service, so it has no background service.\n  readonly property var backgroundService: null|s' Service.qml
 ```
 
 ## Security note

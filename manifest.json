@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "rockeyxx.lock-plus",
   "name": "Lock Plus",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Rockeyxx",
+  "license": "MIT",
   "description": "Omarchy lock screen with a live clock, date, and shutdown/reboot buttons. Keeps the stock password and fingerprint PAM flows.",
   "kinds": [
     "service"

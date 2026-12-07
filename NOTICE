@@ -2,7 +2,9 @@ Lock Plus is a derivative work of the Omarchy lock screen plugin
 (shell/plugins/lock) from https://github.com/basecamp/omarchy, Copyright (c)
 David Heinemeier Hansson, used under the MIT License.
 
-Service.qml, FingerprintModel.js and poster.sh are unmodified from upstream
-(Omarchy 4.6.0). StockLockView.qml is upstream's LockView.qml, also unmodified.
+FingerprintModel.js and poster.sh are unmodified from upstream (Omarchy 4.6.0).
+StockLockView.qml is upstream's LockView.qml, also unmodified. Service.qml is
+upstream's with one change: backgroundService is null instead of a lookup of
+omarchy.background, which Omarchy does not allow third-party plugins to make.
 LockView.qml is Lock Plus's own file: it extends StockLockView with a live clock,
 a date display, and shutdown/reboot buttons.
